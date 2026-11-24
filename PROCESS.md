@@ -303,3 +303,8 @@ Append only — never rewrite an earlier row (same convention as `PLANNING_LOG.m
   `docs/index.html`'s existing `.links` paragraph (next to the review/compare snapshot
   links), touching nothing else on the page, per "add a link to the slides on my promo
   page... without changing anything else there."
+- **Step 4 (2026-11-24)** — Wrote `presentation-notes.md` at the repo root (outside
+  `docs/`, so it isn't published): ~1 minute of talking points per slide, opening with
+  slide 1's promise verbatim. Decided: keep it tracked in git rather than gitignored,
+  consistent with this repo's other process/notes files (`PROCESS.md`,
+  `DATA_SOURCES_NOTES.md`) — it's talking points, not a secret.
