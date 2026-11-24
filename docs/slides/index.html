@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bank_Data — 5-minute demo</title>
+<meta name="description" content="Bank_Data end-of-semester presentation: European bank figures, traced to the filing they came from.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/theme/black.min.css" id="theme">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;500;650;760&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --plate-green:#0f5a3c; --plate-green-deep:#0b4a31;
+    --tint-1:#cdeadd; --tint-2:#9fd2b7; --tint-3:#5ea883; --tint-4:#2a7a55;
+    --amber:#8a5a00; --amber-rule:#d9a441; --amber-wash:#fff8ec; --amber-ring:#b07410;
+    --ink:#141413; --ink-2:#45453f; --paper:#ffffff; --hairline:#d4d8d2;
+    --code-ground:#f3f6f3;
+  }
+  html, body { background: var(--paper); }
+  .reveal { font-family: "Archivo", system-ui, sans-serif; color: var(--ink); }
+  .reveal .slides section {
+    text-align: left; background: var(--paper); color: var(--ink);
+    padding: 48px 64px; height: 100%; box-sizing: border-box;
+  }
+  .reveal h1, .reveal h2, .reveal h3 {
+    font-family: "Archivo", system-ui, sans-serif; font-weight: 760; letter-spacing: -0.012em;
+    color: var(--plate-green-deep); text-transform: none; line-height: 1.05;
+  }
+  .reveal h2 { font-size: 2.1em; margin-bottom: 0.3em; }
+  .reveal h3 { font-size: 1.05em; color: var(--ink-2); font-weight: 500; margin-top: -0.3em; }
+  .reveal p, .reveal li { font-size: 0.78em; line-height: 1.35; color: var(--ink); }
+  .reveal .byline { font-size: 0.5em; color: var(--ink-2); letter-spacing: 0.02em; }
+  .reveal .source { position: absolute; bottom: 28px; left: 64px; right: 64px;
+    font-size: 0.4em; color: var(--ink-2); font-family: monospace; }
+  .reveal .promise {
+    font-size: 1.15em; font-weight: 650; color: var(--plate-green); line-height: 1.3;
+    border-left: 4px solid var(--tint-4); padding-left: 0.6em; margin: 0.6em 0;
+  }
+  .reveal .label-row { display:flex; gap: 10px; margin: 0.4em 0 0.8em; flex-wrap: wrap; }
+  .reveal .pill {
+    font-size: 0.42em; font-family: monospace; background: var(--tint-1); color: var(--plate-green-deep);
+    border: 1px solid var(--tint-3); border-radius: 999px; padding: 4px 12px;
+  }
+  .reveal .demo-grid { display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-top: 0.4em; }
+  .reveal .demo-grid figure { margin: 0; }
+  .reveal .demo-grid img { width:100%; border: 1px solid var(--hairline); border-radius: 6px; display:block; }
+  .reveal .demo-grid figcaption { font-size: 0.4em; margin-top: 6px; color: var(--ink-2); font-weight: 500; }
+  .reveal .step-no { display:inline-block; width: 1.4em; height:1.4em; border-radius: 50%; background: var(--plate-green);
+    color:#fff; text-align:center; line-height:1.4em; font-size:0.4em; margin-right: 6px; font-weight:650; }
+  .reveal .hero-table { margin-top: 0.5em; border: 1px solid var(--hairline); border-radius: 8px; overflow: hidden; }
+  .reveal .hero-table img { width: 100%; display:block; }
+  .reveal .closeup { display:flex; align-items:center; gap: 18px; margin-top: 0.5em; }
+  .reveal .closeup img { width: 46%; border: 1px solid var(--amber-rule); border-radius: 6px; }
+  .reveal code { background: var(--code-ground); color: var(--ink); border-radius: 4px; padding: 0.1em 0.4em; }
+  .reveal pre { background: var(--code-ground); border: 1px solid var(--hairline); border-radius: 8px;
+    box-shadow: none; width: 100%; }
+  .reveal pre code { font-size: 0.5em; padding: 18px; max-height: none; }
+  .reveal .learned-grid { display:grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 0.6em; }
+  .reveal .card { border: 1px solid var(--hairline); border-radius: 8px; padding: 16px 18px; }
+  .reveal .card.before { background: var(--amber-wash); border-color: var(--amber-rule); }
+  .reveal .card.after { background: var(--tint-1); border-color: var(--tint-3); }
+  .reveal .card h4 { margin: 0 0 8px; font-size: 0.5em; color: var(--ink-2); text-transform: uppercase; letter-spacing: 0.08em; }
+  .reveal .card p { font-size: 0.68em; margin: 0; }
+  .reveal .next-grid { display:grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 0.6em; }
+  .reveal .next-card { border: 1px dashed var(--ink-2); border-radius: 8px; padding: 16px; position: relative; }
+  .reveal .not-built { position:absolute; top:-10px; right:10px; background: var(--ink); color:#fff;
+    font-size: 0.38em; font-family: monospace; padding: 3px 8px; border-radius: 4px; letter-spacing: 0.04em; }
+  .reveal .next-card h4 { font-size: 0.62em; margin: 6px 0 8px; color: var(--plate-green-deep); }
+  .reveal .next-card p { font-size: 0.55em; color: var(--ink-2); margin: 0; }
+  .reveal section.closing { text-align:center; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; background: var(--plate-green-deep); }
+  .reveal section.closing h2 { color: #fff; }
+  .reveal section.closing a { color: var(--tint-1); font-size: 0.6em; font-family: monospace; }
+  .reveal .amber-text { color: var(--amber); font-weight: 650; }
+</style>
+</head>
+<body>
+<div class="reveal">
+  <div class="slides">
+
+    <!-- 1: For whom, and why -->
+    <section>
+      <h2>Before you trust a bank's number</h2>
+      <h3 class="byline">Marton Nagy — Bank_Data</h3>
+      <p class="promise">By the end of this: you'll know how to tell when a bank's own regulatory
+        filings disagree with each other — and see both figures instead of one falsely
+        confident number.</p>
+      <ul>
+        <li>For: analysts, students, anyone comparing European bank risk and capital figures</li>
+        <li>Problem: the same bank reports the same figure through multiple regulatory
+          channels (financial statements, stress tests, Pillar 3 disclosures) — and
+          they don't always agree</li>
+      </ul>
+      <div class="source">Source: README.md §1, §5</div>
+    </section>
+
+    <!-- 2: The demo -->
+    <section>
+      <h2>The demo</h2>
+      <h3>a real run of docs/dashboard.html, 28 banks, 2026-11-24</h3>
+      <div class="demo-grid">
+        <figure>
+          <img src="assets/02-basket-two-banks.png" alt="map of Europe with bank logos, two selected into a basket">
+          <figcaption><span class="step-no">1</span>click banks on the map</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/03-concept-picker.png" alt="concept picker modal with checkboxes for financial metrics">
+          <figcaption><span class="step-no">2</span>pick what to compare</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/04-results-table.png" alt="results table with a sourced comparison, one amber disagreement cell">
+          <figcaption><span class="step-no">3</span>get a sourced table + CSV export</figcaption>
+        </figure>
+      </div>
+      <div class="source">Source: dashboard/build_comparison_data.py, docs/dashboard.html</div>
+    </section>
+
+    <!-- 3: Why it works -->
+    <section>
+      <h2>Why it works</h2>
+      <h3>one check I wrote myself, not the agent</h3>
+      <div class="closeup">
+        <img src="assets/05-disagreement-closeup.png" alt="close-up of the amber disagreement cell: 149.7bn vs 147.5bn">
+        <div>
+          <p>Erste Group's RWA total: <span class="amber-text">EU OV1 says €149.7bn, EU KM1 says €147.5bn.</span>
+            A known-answer test asserts the package keeps both, tagged, never merged into one value.</p>
+        </div>
+      </div>
+      <pre><code>def test_reported_actual_and_scenario_projection_both_returned_untagged_as_one(...):
+    ...
+    provenances = set(df["provenance"].dropna())
+    assert "reported_actual" in provenances
+    assert "scenario_projection" in provenances
+    assert len(df) == df.drop_duplicates(subset=["period","provenance","value"]).shape[0]</code></pre>
+      <div class="source">Source: tests/test_reconcile.py:61-71</div>
+    </section>
+
+    <!-- 4: What I learned -->
+    <section>
+      <h2>What I learned</h2>
+      <h3>the dashboard only existed on my machine — until code review caught it</h3>
+      <div class="learned-grid">
+        <div class="card before">
+          <h4>Before</h4>
+          <p><code>dashboard/</code>'s scripts and inputs lived only on my Desktop and a prior
+            session's scratchpad — never committed. A fresh clone of this repo couldn't
+            rebuild the demo at all.</p>
+        </div>
+        <div class="card after">
+          <h4>After</h4>
+          <p>Code review on HW7/8 flagged it. <code>dashboard/</code> got committed with every
+            input, base64-inlined logos replaced absolute file paths, and the dashboard now
+            regenerates from the repo alone.</p>
+        </div>
+      </div>
+      <p style="margin-top:0.6em;"><strong>Next time:</strong> commit runnable artifacts as I build
+        them, not after a reviewer has to ask where they are.</p>
+      <div class="source">Source: openspec/changes/archive/2026-11-08-commit-dashboard-and-surface-rwa-disagreement/tasks.md, commit 34ac284</div>
+    </section>
+
+    <!-- 5: What's next -->
+    <section>
+      <h2>What's next</h2>
+      <h3>not built — scope decisions for v1, not forgotten work</h3>
+      <div class="next-grid">
+        <div class="next-card">
+          <span class="not-built">not built</span>
+          <h4>More P3DH templates</h4>
+          <p>114 scraped, 4 wired (KM1, LI1, OV1, CQ3). The rest stay unwired past this
+            term's scope.</p>
+        </div>
+        <div class="next-card">
+          <span class="not-built">not built</span>
+          <h4>DuPont-style decomposition</h4>
+          <p>ROE/ROA breakdown, deprioritized in favor of data-coverage work this term.</p>
+        </div>
+        <div class="next-card">
+          <span class="not-built">not built</span>
+          <h4>German ESEF coverage</h4>
+          <p>Filings exist, confirmed, but sit behind a real anti-automation CAPTCHA —
+            closed as a documented gap, not attempted.</p>
+        </div>
+      </div>
+      <div class="source">Source: AGENTS.md (gap-p3dh-full-catalog, gap-national-oam-coverage), PLANNING_LOG.md</div>
+    </section>
+
+    <!-- closing (not counted) -->
+    <section class="closing">
+      <h2>Try it yourself</h2>
+      <a href="https://esst-prog2.github.io/Bank_Data/">esst-prog2.github.io/Bank_Data</a>
+    </section>
+
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/plugin/notes/notes.min.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1920,
+    height: 1080,
+    margin: 0.04,
+    hash: true,
+    controls: true,
+    progress: true,
+    center: false,
+    transition: 'fade',
+    plugins: [ RevealNotes ]
+  });
+</script>
+</body>
+</html>

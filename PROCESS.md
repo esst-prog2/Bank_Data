@@ -272,3 +272,30 @@ Append only — never rewrite an earlier row (same convention as `PLANNING_LOG.m
   1366x768. (6) *"Add the step to my PROCESS.md"* / *"Push"* — this file, every step above;
   all commits pushed to `origin/main` (verified clean working tree, `main` matching
   `origin/main`, through this entry's own commit).
+
+## New homework: 5-slide end-of-semester presentation deck
+
+- **Step 1 (2026-11-24)** — Read `README.md` §1 ("The demo"), `AGENTS.md` (repo layout,
+  confirmed GitHub Pages publishes from `/docs` on `main`), the archived
+  `commit-dashboard-and-surface-rwa-disagreement` change (`tasks.md`), `tests/test_reconcile.py`,
+  and the git log. Proposed the content of all 5 slides (headline, what's on it, source)
+  plus a name correction and three "what I learned" candidates (A: a step silently
+  skipped and caught; B: German ESEF data behind a CAPTCHA, declined to force it; C: the
+  dashboard lived only on the user's machine until code review flagged it), per the
+  assignment's "propose before building" instruction. Decided (user): name "Marton Nagy"
+  confirmed as-is, slide 4 = option C, slide 5's three "not built yet" candidates (more
+  P3DH templates, DuPont-style decomposition, German ESEF coverage) accepted as given.
+- **Step 2 (2026-11-24)** — Built the deck. Captured 5 real screenshots of a live run of
+  `docs/dashboard.html` via Playwright (not fabricated): basket build (Erste Group + BNP
+  Paribas), the concept picker, the results table, and a close-up of the genuine Erste
+  RWA disagreement cell (EU OV1 €149.7bn vs EU KM1 €147.5bn) — saved to
+  `docs/slides/assets/`. Wrote `docs/slides/index.html`: reveal.js 5.1.0 from cdnjs, one
+  self-contained file, 16:9, styled from the promo page's own DESIGN.md tokens (Archivo
+  type, plate-green/amber palette) per the "keep visual style consistent" rule. Opened it
+  locally with Playwright and screenshotted all 6 sections (5 content + 1 closing) to
+  confirm each renders without console errors; confirmed arrow-key and `o` (overview)
+  keyboard navigation work via `Reveal.getIndices()`/`Reveal.isOverview()`. Served
+  `docs/` on a local static server to confirm `slides/` and `slides/assets/...` resolve
+  the same relative way GitHub Pages will serve them from `/docs`. Decided: don't commit
+  the incidental `comparison-export.csv` the CSV-export check produced, since nothing on
+  the deck references it and it would just be clutter in `docs/`.
