@@ -299,3 +299,7 @@ Append only — never rewrite an earlier row (same convention as `PLANNING_LOG.m
   the same relative way GitHub Pages will serve them from `/docs`. Decided: don't commit
   the incidental `comparison-export.csv` the CSV-export check produced, since nothing on
   the deck references it and it would just be clutter in `docs/`.
+- **Step 3 (2026-11-24)** — Added one link ("Presentation slides" → `slides/`) into
+  `docs/index.html`'s existing `.links` paragraph (next to the review/compare snapshot
+  links), touching nothing else on the page, per "add a link to the slides on my promo
+  page... without changing anything else there."
