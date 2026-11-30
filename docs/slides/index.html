@@ -43,15 +43,11 @@
     font-size: 0.52em; font-family: monospace; background: var(--tint-1); color: var(--plate-green-deep);
     border: 1px solid var(--tint-3); border-radius: 999px; padding: 4px 12px;
   }
-  .reveal .slides section.demo-slide { display: flex; flex-direction: column; }
-  .reveal .demo-grid { display:grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 20px;
-    margin: 0.6em -48px 50px; width: calc(100% + 96px); flex: 1 1 auto; min-height: 0; }
-  .reveal .demo-grid figure:nth-child(3) { grid-column: 1 / -1; }
-  .reveal .demo-grid figure { margin: 0; display: flex; flex-direction: column; min-height: 0; }
-  .reveal .demo-grid img { flex: 1 1 auto; min-height: 0; width: 100%; height: 100%; object-fit: contain;
-    border: 1px solid var(--hairline); border-radius: 6px; display:block; background: #fff; }
-  .reveal .demo-grid figcaption { font-size: 0.56em; margin-top: 8px; color: var(--ink-2); font-weight: 500;
-    flex-shrink: 0; }
+  .reveal .demo-grid { display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin: 0.6em -48px 0;
+    width: calc(100% + 96px); }
+  .reveal .demo-grid figure { margin: 0; }
+  .reveal .demo-grid img { width:100%; border: 1px solid var(--hairline); border-radius: 6px; display:block; }
+  .reveal .demo-grid figcaption { font-size: 0.56em; margin-top: 8px; color: var(--ink-2); font-weight: 500; }
   .reveal .step-no { display:inline-block; width: 1.4em; height:1.4em; border-radius: 50%; background: var(--plate-green);
     color:#fff; text-align:center; line-height:1.4em; font-size:0.5em; margin-right: 6px; font-weight:650; }
   .reveal .hero-table { margin-top: 0.5em; border: 1px solid var(--hairline); border-radius: 8px; overflow: hidden; }
@@ -102,7 +98,7 @@
     </section>
 
     <!-- 2: The demo -->
-    <section class="demo-slide">
+    <section>
       <h2>The demo</h2>
       <h3>a real run of docs/dashboard.html, 28 banks, 2026-11-24</h3>
       <div class="demo-grid">
